@@ -5,9 +5,8 @@ being registered. Idling VO in that window can trigger an external
 abort on W132D. Keep only this board's VO domain active, leaving the
 USB PHY and all other power domains enabled with their normal policy.
 
-Also release only clocks the probe actually acquired, following
-upstream c671660ea0af. A deferred clock is an error pointer and must
-not be passed to clk_put().
+Linux 7.3.9 already includes the fix from c671660ea0af to release
+only acquired clocks on probe failure.
 
 Link: https://lore.kernel.org/linux-rockchip/DN1SU0VCVFX6.IMNIIA3I6N4E@bootlin.com/
 Link: https://lore.kernel.org/linux-arm-kernel/20261105001257.1368266-2-me@ziyao.cc/
@@ -15,7 +14,7 @@ Link: https://lore.kernel.org/linux-arm-kernel/20261105001257.1368266-2-me@ziyao
 diff --git a/drivers/pmdomain/rockchip/pm-domains.c b/drivers/pmdomain/rockchip/pm-domains.c
 --- a/drivers/pmdomain/rockchip/pm-domains.c
 +++ b/drivers/pmdomain/rockchip/pm-domains.c
-@@ -919,19 +919,29 @@ static int rockchip_pm_add_one_domain(struct rockchip_pmu *pmu,
+@@ -919,11 +919,21 @@ static int rockchip_pm_add_one_domain(struct rockchip_pmu *pmu,
  	pd->genpd.attach_dev = rockchip_pd_attach_dev;
  	pd->genpd.detach_dev = rockchip_pd_detach_dev;
  	pd->genpd.flags = GENPD_FLAG_PM_CLK | GENPD_FLAG_NO_STAY_ON;
@@ -40,12 +39,3 @@ diff --git a/drivers/pmdomain/rockchip/pm-domains.c b/drivers/pmdomain/rockchip/
  
  	pmu->genpd_data.domains[id] = &pd->genpd;
  	return 0;
- 
- err_unprepare_clocks:
- 	clk_bulk_unprepare(pd->num_clks, pd->clks);
- err_put_clocks:
--	clk_bulk_put(pd->num_clks, pd->clks);
-+	clk_bulk_put(i, pd->clks);
- 	return error;
- }
- 
