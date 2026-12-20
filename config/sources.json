@@ -1,10 +1,10 @@
 {
   "linux": {
     "repository": "https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git",
-    "tag": "v7.3.9",
-    "commit": "d88db0afbbce4f1e9d73fcd16ec4ed872b6a5bc5",
-    "url": "https://cdn.kernel.org/pub/linux/kernel/v7.x/linux-7.3.9.tar.xz",
-    "sha256": "0b4e36affa68dcfe85fee4575e1760060fbf5d47b1794d63f9509c1a5dcc34ae"
+    "tag": "v7.3.10",
+    "commit": "ea5adf2e9e933a41805de530979d773340ee0cc0",
+    "url": "https://cdn.kernel.org/pub/linux/kernel/v7.x/linux-7.3.10.tar.xz",
+    "sha256": "42d0e97a7573f377b98f372b69a71c4e7551c9694937917134f076d4961030a1"
   },
   "armbian": {
     "repository": "https://github.com/armbian/build.git",
